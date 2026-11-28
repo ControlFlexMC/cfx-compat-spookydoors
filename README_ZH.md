@@ -44,6 +44,11 @@ Spooky Doors 没有开放"操作这扇门"的 API。它自己监听 `MouseHandle
 | 推门 | `cfx_compat_spookydoors:push` |
 | 拉门 | `cfx_compat_spookydoors:pull` |
 
+jar 内另带 `assets/cfx_compat_spookydoors/compat/spookydoors.json`，由 `onInstallCompatConfigs`
+安装到 `config/controlflex/compat/mods/`。它的 `cfxActions` 把这三个 id 归属到 **Spooky Doors**
+卡片，因此它们在全局列表之外也会出现在那张卡上。配置本身不注册任何东西——没有它动作照常工作，
+只是不会出现在那张卡里。
+
 ## 绑定
 
 三个动作**出厂不带任何绑定**：注册时没有默认值，随包的 compat 配置里也不写绑定。绑定完全由你在

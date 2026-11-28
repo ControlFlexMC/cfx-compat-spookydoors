@@ -50,6 +50,12 @@ is exactly where their button conflicts have to be visible:
 | Push Door | `cfx_compat_spookydoors:push` |
 | Pull Door | `cfx_compat_spookydoors:pull` |
 
+The jar also carries `assets/cfx_compat_spookydoors/compat/spookydoors.json`, installed through
+`onInstallCompatConfigs` into `config/controlflex/compat/mods/`. Its `cfxActions` list attributes
+these three ids to the **Spooky Doors** card, so they are listed there as well as in the global
+lists. The config registers nothing itself — without it the actions still work, they just would not
+show up on that card.
+
 ## Bindings
 
 The actions ship **unbound**: no registration default, and the bundled compat config carries no

@@ -66,6 +66,9 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     // Same shared tests as :forge — the API types are needed at test runtime.
     testImplementation "com.github.ControlFlexMC:control-flex-api:${controlflex_api_version}"
+    // The bundled compat config is asserted against the action enum, so the profile
+    // has to be parsed with the same JSON library core uses.
+    testImplementation 'com.google.code.gson:gson:2.10.1'
 }
 
 tasks.withType(JavaCompile).configureEach {

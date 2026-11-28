@@ -64,6 +64,9 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     // The shared tests assert the action declarations, so the API types must be on the test classpath.
     testImplementation "com.github.ControlFlexMC:control-flex-api:${controlflex_api_version}"
+    // The bundled compat config is asserted against the action enum, so the profile
+    // has to be parsed with the same JSON library core uses.
+    testImplementation 'com.google.code.gson:gson:2.10.1'
 }
 
 tasks.withType(JavaCompile).configureEach {

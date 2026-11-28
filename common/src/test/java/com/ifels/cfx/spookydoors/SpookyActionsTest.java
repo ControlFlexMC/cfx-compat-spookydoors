@@ -1,13 +1,22 @@
 package com.ifels.cfx.spookydoors;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.ifels.controlflex.api.ActionLayer;
 import com.ifels.controlflex.api.ActionRegistration;
 import com.ifels.controlflex.api.TriggerMode;
 import org.junit.jupiter.api.Test;
 
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.EnumSet;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -67,6 +76,41 @@ class SpookyActionsTest {
                 TriggerMode.PRESS, TriggerMode.RELEASE, TriggerMode.TAP, TriggerMode.DELAY_PRESS,
                 TriggerMode.LONG_PRESS, TriggerMode.DOUBLE_PRESS, TriggerMode.DOUBLE_TAP}) {
             assertFalse(SpookyActions.isHoldLike(mode), mode.name());
+        }
+    }
+
+    @Test
+    void bundledConfigAttributesExactlyTheDeclaredActions() throws Exception {
+        JsonObject root = readConfig();
+        // The config describes Spooky Doors, and is gated on this bridge being installed.
+        assertEquals("spookydoors", root.get("mod_id").getAsString());
+        assertEquals("cfx_compat_spookydoors", root.getAsJsonArray("dependencies")
+                .get(0).getAsJsonObject().get("mod_id").getAsString());
+
+        JsonObject entry = root.getAsJsonArray("mod_versions").get(0).getAsJsonObject();
+        assertEquals("", entry.get("version").getAsString(),
+                "one entry should match every Spooky Doors version");
+
+        Set<String> listed = new LinkedHashSet<String>();
+        for (JsonElement id : entry.getAsJsonArray("cfxActions")) {
+            listed.add(id.getAsString());
+        }
+        Set<String> declared = new LinkedHashSet<String>();
+        for (SpookyAction action : SpookyAction.values()) {
+            declared.add(action.actionId());
+        }
+        // A missing id loses its card entry; a stale one points at something this mod no longer
+        // registers.
+        assertEquals(declared, listed);
+    }
+
+    private static JsonObject readConfig() throws Exception {
+        String path = "/assets/cfx_compat_spookydoors/compat/"
+                + SpookyDoorsPlugin.COMPAT_FILE_NAME;
+        try (InputStream in = SpookyActionsTest.class.getResourceAsStream(path)) {
+            assertNotNull(in, "bundled compat config missing: " + path);
+            return JsonParser.parseReader(
+                    new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
         }
     }
 }

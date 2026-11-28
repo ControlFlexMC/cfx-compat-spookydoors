@@ -34,8 +34,9 @@ Spooky Doors 没有开放"操作这扇门"的 API。它自己监听 `MouseHandle
 
 ## 动作
 
-以 ControlFlex 原生动作注册（不是伪 `KeyMapping`，不进原版按键页、不写全局键状态），分组到
-**Spooky Doors**，只在该适配卡里可见：
+以 ControlFlex 原生动作注册（不是伪 `KeyMapping`，不进原版按键页、不写全局键状态）。它们是
+**普通游戏层动作**，和别的层动作出现在同一份绑定列表里——刻意不设 `groupModId`：core 会把带分组的
+动作从全局层页面里藏起来，而按键冲突恰恰要在那里才看得见：
 
 | 动作 | Id |
 |---|---|

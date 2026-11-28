@@ -23,9 +23,6 @@ public enum SpookyAction {
 
     public static final String MOD_ID = "cfx_compat_spookydoors";
 
-    /** The mod these actions belong to, used to group them on its adaptation card. */
-    public static final String TARGET_MOD_ID = "spookydoors";
-
     private final String key;
 
     SpookyAction(String key) {

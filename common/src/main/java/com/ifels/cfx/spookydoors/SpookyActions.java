@@ -19,9 +19,14 @@ import java.util.Map;
  * anyway.</p>
  *
  * <p>These are ControlFlex-native actions, not fake {@code KeyMapping}s: they never enter the
- * vanilla controls screen and never write global key state. {@code groupModId} points at
- * {@code spookydoors}, which is both the adaptation card they are listed on and the only context
- * in which they are visible.</p>
+ * vanilla controls screen and never write global key state.</p>
+ *
+ * <p><b>No {@code groupModId} on purpose.</b> That field is not just a label: core treats a
+ * grouped action as context-scoped and hides it from the global layer pages, the overview and the
+ * add pickers. It exists for actions that only mean something inside a context (a vehicle's
+ * throttle while driving). Door push/pull are ordinary in-game actions that share the layer with
+ * everything else, so they have to stay visible where conflicts are managed — the group is derived
+ * from the owner mod id instead.</p>
  *
  * <p><b>They are registered unbound on purpose.</b> Bindings belong to the player: the three
  * actions are meant to be bound in one layer whose left stick is otherwise free, which is what
@@ -90,7 +95,6 @@ public final class SpookyActions {
     static ActionRegistration registration(SpookyAction action) {
         return ActionRegistration.builder(action.actionId())
                 .nameKey(action.nameKey())
-                .groupModId(SpookyAction.TARGET_MOD_ID)
                 // In-game only: the door is dragged while playing, never from a screen.
                 .layer(ActionLayer.IN_GAME)
                 .build();

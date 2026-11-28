@@ -39,8 +39,10 @@ dependencies, and a failure here is contained instead of affecting every player.
 
 ## Actions
 
-Registered as ControlFlex-native actions (no `KeyMapping`, nothing in the vanilla controls screen),
-grouped under **Spooky Doors** — they are listed on that adaptation card and nowhere else:
+Registered as ControlFlex-native actions (no `KeyMapping`, nothing in the vanilla controls screen).
+They are **plain in-game actions**, listed in the normal binding lists next to every other layer
+action — no `groupModId`, because core hides grouped actions from the global layer pages and this
+is exactly where their button conflicts have to be visible:
 
 | Action | Id |
 |---|---|

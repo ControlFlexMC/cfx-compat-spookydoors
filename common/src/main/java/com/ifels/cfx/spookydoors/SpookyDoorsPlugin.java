@@ -3,20 +3,17 @@ package com.ifels.cfx.spookydoors;
 import com.ifels.controlflex.api.ControlFlexApi;
 import com.ifels.controlflex.api.IActionRegistrar;
 import com.ifels.controlflex.api.IControlFlexPlugin;
-import com.ifels.controlflex.api.ICompatAssetInstaller;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
  * ControlFlex SPI entry point.
  *
- * <p>Three things happen here, in this order:</p>
+ * <p>Two things happen here, in this order:</p>
  * <ol>
- *   <li>the bundled compat config is exported into ControlFlex's {@code compat/mods} directory —
- *       it carries no bindings, only the {@code spookydoors} attribution that puts the three
- *       actions on that adaptation card and gates the card on this bridge being installed;</li>
- *   <li>the three door actions are declared unbound, grouped under {@code spookydoors} so they
- *       are listed on that card and nowhere else;</li>
+ *   <li>the three door actions are declared unbound as plain in-game actions, so they live in the
+ *       same lists as every other layer action — which is where their button conflicts are
+ *       visible and fixable;</li>
  *   <li>the drag engine is switched on once the API is confirmed new enough to report analog
  *       magnitudes.</li>
  * </ol>
@@ -41,32 +38,9 @@ public final class SpookyDoorsPlugin implements IControlFlexPlugin {
      */
     public static final String MIN_API_VERSION = "0.9.2.4";
 
-    /** Installed into {@code config/controlflex/compat/mods/}; named after the target mod. */
-    static final String COMPAT_FILE_NAME = "spookydoors.json";
-    private static final String COMPAT_RESOURCE =
-            "/assets/cfx_compat_spookydoors/compat/" + COMPAT_FILE_NAME;
-
     @Override
     public String getModId() {
         return SpookyAction.MOD_ID;
-    }
-
-    /**
-     * Exports the attribution file.
-     *
-     * <p>ControlFlex installs this before {@code onRegisterActions} and reloads the {@code mods}
-     * layer afterwards, so the card is there on the same launch that installed it.</p>
-     */
-    @Override
-    public void onInstallCompatConfigs(ICompatAssetInstaller installer) {
-        if (installer.install(COMPAT_RESOURCE, COMPAT_FILE_NAME)) {
-            LOGGER.info("[{}] installed {} (spookydoors adaptation card)", SpookyAction.MOD_ID,
-                    COMPAT_FILE_NAME);
-        } else {
-            LOGGER.warn("[{}] could not install {} — the three actions may not be grouped under "
-                            + "Spooky Doors, and would then have no card to be bound on",
-                    SpookyAction.MOD_ID, COMPAT_FILE_NAME);
-        }
     }
 
     @Override

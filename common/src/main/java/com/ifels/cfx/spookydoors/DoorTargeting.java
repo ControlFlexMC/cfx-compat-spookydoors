@@ -35,13 +35,13 @@ public final class DoorTargeting {
     private static final Logger LOGGER = LoggerFactory.getLogger(SpookyAction.MOD_ID);
 
     private static final TagKey<Block> DOORS =
-            TagKey.create(Registries.BLOCK, new ResourceLocation("spookydoors", "doors"));
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("spookydoors", "doors"));
     private static final TagKey<Block> EXCLUDED_DOORS =
-            TagKey.create(Registries.BLOCK, new ResourceLocation("spookydoors", "excluded_doors"));
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("spookydoors", "excluded_doors"));
     private static final TagKey<Item> HAUNTS_DOORS =
-            TagKey.create(Registries.ITEM, new ResourceLocation("spookydoors", "haunts_doors"));
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("spookydoors", "haunts_doors"));
     private static final TagKey<Item> EXORCISES_DOORS =
-            TagKey.create(Registries.ITEM, new ResourceLocation("spookydoors", "exorcises_doors"));
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("spookydoors", "exorcises_doors"));
 
     private static Method providerGet;
     private static Method providerAt;

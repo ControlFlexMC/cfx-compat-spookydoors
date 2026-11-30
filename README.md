@@ -5,7 +5,7 @@ grab a door with the left stick and push or pull it, instead of wiggling the mou
 
 [中文文档](README_ZH.md)
 
-Supports **Forge** and **Fabric** on Minecraft **1.20.1**.
+Supports **NeoForge** and **Fabric** on Minecraft **1.21.1**.
 
 ## Why a separate mod
 
@@ -88,8 +88,8 @@ gives it trigger travel automatically.
 
 | | |
 |---|---|
-| Minecraft | 1.20.1 |
-| Loader | Forge 47+ / Fabric Loader 0.15.11+ (Fabric API) |
+| Minecraft | 1.21.1 |
+| Loader | NeoForge 21.1+ / Fabric Loader 0.19.5+ (Fabric API) |
 | ControlFlex | 0.9.0+ with API 0.9.2.4 and the fix that latches a registered action by the mode that fired (`4058359b5`+) — below that the bridge starts but registers nothing, or HOLD only lasts a tick |
 | Spooky Doors | 1.20+ — **optional**, the actions simply never target a door without it |
 
@@ -97,7 +97,7 @@ gives it trigger travel automatically.
 
 ```
 common/     shared bridge: door logic, ControlFlex plugin, mixin — identical on both loaders
-forge/      @Mod entry, mods.toml, pack.mcmeta
+neoforge/   @Mod entry, neoforge.mods.toml, pack.mcmeta, NeoForge-only mixin config
 fabric/     ClientModInitializer entry, fabric.mod.json
 tools/      per-loader build + deploy scripts
 ```
@@ -108,11 +108,11 @@ code in both jars.
 ## Building
 
 ```bash
-./gradlew :forge:build     # jar in forge/build/libs/
+./gradlew :neoforge:build  # jar in neoforge/build/libs/
 ./gradlew :fabric:build    # jar in fabric/build/libs/
 ./gradlew test             # shared DragRate tests, run on both loaders
 
-tools/build-forge.sh       # build + deploy Forge jar to $MC_1_20_1_FORGE_PATH
+tools/build-neoforge.sh    # build + deploy NeoForge jar to $MC_1_21_1_NEOFORGE_PATH
 tools/build-fabric.sh      # build + deploy Fabric jar to $MC_1_20_1_FABRIC_PATH
 ```
 

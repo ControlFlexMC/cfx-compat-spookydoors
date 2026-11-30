@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the Fabric (MC 1.20.1) artifact for cfx-compat-spookydoors.
+# Build the Fabric (MC 1.21.1) artifact for cfx-compat-spookydoors.
 # Mirrors cfx-compat-cobblemon/tools/build-fabric.sh, adjusted for this repository's
 # :fabric: subproject and its own jar name.
 #
@@ -9,7 +9,7 @@
 #   ./tools/build-fabric.sh --clean
 #
 # Environment:
-#   MC_1_20_1_FABRIC_PATH  instance dir; unset -> skip instance deploy (WARNING)
+#   MC_1_21_1_FABRIC_PATH  instance dir; unset -> skip instance deploy (WARNING)
 #   RELEASE_DEPLOY_PATH    extra copy dest on --release; unset -> WARNING
 #
 # This branch's Gradle build has no release switch, so debug and release builds share
@@ -59,10 +59,10 @@ fi
 echo ""
 echo "Build complete: $(basename "${NEW_JAR}")"
 
-MC_INSTANCE="${MC_1_20_1_FABRIC_PATH:-}"
+MC_INSTANCE="${MC_1_21_1_FABRIC_PATH:-}"
 
 if [[ -z "${MC_INSTANCE}" ]]; then
-    echo "MC_1_20_1_FABRIC_PATH is not set; skipping instance deploy"
+    echo "MC_1_21_1_FABRIC_PATH is not set; skipping instance deploy"
     echo "   artifact: ${NEW_JAR}"
 else
     MODS_DIR="${MC_INSTANCE}/mods"

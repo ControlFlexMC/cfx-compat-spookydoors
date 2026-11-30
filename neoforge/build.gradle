@@ -1,25 +1,20 @@
 plugins {
-    id 'net.neoforged.moddev.legacyforge'
+    id 'net.neoforged.moddev'
 }
 
 base {
     archivesName = 'cfx-compat-spookydoors'
 }
 
-version = "${mod_version}-mc${minecraft_version}-forge"
+version = "${mod_version}-mc${minecraft_version}-neoforge"
 group = maven_group
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
 }
 
-mixin {
-    add sourceSets.main, 'cfx_compat_spookydoors.refmap.json'
-    config 'cfx-compat-spookydoors.mixins.json'
-}
-
-legacyForge {
-    version = "${minecraft_version}-${forge_version}"
+neoForge {
+    version = neoforge_version
 
     runs {
         client {
@@ -36,7 +31,7 @@ legacyForge {
 
 // The bridge lives in common/ and is loader-agnostic: the door logic, the ControlFlex SPI
 // plugin and the MouseHandler accessor mixin are identical on both loaders. Only this
-// subproject's entry point, mods.toml and pack.mcmeta are Forge-specific.
+// subproject's entry point, neoforge.mods.toml and pack.mcmeta are NeoForge-specific.
 sourceSets {
     main {
         java.srcDir(rootProject.file('common/src/main/java'))
@@ -60,7 +55,6 @@ dependencies {
     compileOnly "com.github.ControlFlexMC:control-flex-api:${controlflex_api_version}"
     compileOnly 'org.jetbrains:annotations:24.0.1'
 
-    annotationProcessor "org.spongepowered:mixin:${mixin_processor_version}:processor"
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     // The shared tests assert the action declarations, so the API types must be on the test classpath.
     testImplementation "com.github.ControlFlexMC:control-flex-api:${controlflex_api_version}"
@@ -75,7 +69,7 @@ tasks.withType(JavaCompile).configureEach {
 
 // DoorSide works on vanilla types (Direction, DoorHingeSide), so the tests need the Minecraft
 // artifact on both their compile and their runtime classpath — the mod itself gets it from
-// legacyForge's main compile classpath.
+// moddev's main compile classpath.
 tasks.named('compileTestJava', JavaCompile).configure {
     classpath += sourceSets.main.compileClasspath
 }
@@ -97,17 +91,17 @@ processResources {
         'mod_description'         : mod_description,
         'minecraft_version'       : minecraft_version,
         'minecraft_version_range' : minecraft_version_range,
-        'forge_version'           : forge_version,
-        'forge_version_range'     : forge_version_range,
-        'loader_version_range'    : loader_version_range,
+        'neoforge_version'        : neoforge_version,
+        'neoforge_version_range'  : neoforge_version_range,
+        'neoforge_loader_range'   : neoforge_loader_range,
         'java_version'            : java_version,
         'controlflex_mod_id'      : controlflex_mod_id,
         'target_mod_id'           : target_mod_id,
-        'controlflex_version_range_forge': controlflex_version_range_forge,
-        'target_mod_version_range_forge' : target_mod_version_range_forge,
+        'controlflex_version_range_neoforge': controlflex_version_range_neoforge,
+        'target_mod_version_range_neoforge' : target_mod_version_range_neoforge,
     ]
 
-    filesMatching(['pack.mcmeta', 'META-INF/mods.toml']) {
+    filesMatching(['pack.mcmeta', 'META-INF/neoforge.mods.toml']) {
         expand expandProps
     }
 
@@ -115,12 +109,5 @@ processResources {
 }
 
 jar {
-    manifest {
-        attributes([
-            'MixinConfigs': 'cfx-compat-spookydoors.mixins.json'
-        ])
-    }
-
     from(rootProject.file('LICENSE')) { rename { "${it}_${mod_id}" } }
-    finalizedBy 'reobfJar'
 }

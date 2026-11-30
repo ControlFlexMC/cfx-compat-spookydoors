@@ -27,7 +27,7 @@ loom {
     }
 }
 
-// Same shared tree as :forge — see that build script for why common/ is not a subproject.
+// Same shared tree as :neoforge — see that build script for why common/ is not a subproject.
 sourceSets {
     main {
         java.srcDir(rootProject.file('common/src/main/java'))

@@ -128,8 +128,8 @@ public final class DoorDrag {
         useButton = useKey.getValue();
 
         MouseHandlerAccessor mouse = (MouseHandlerAccessor) mc.mouseHandler;
-        virtualX = mouse.cfxsd$getXpos();
-        virtualY = mouse.cfxsd$getYpos();
+        virtualX = mc.mouseHandler.xpos();
+        virtualY = mc.mouseHandler.ypos();
 
         long window = mc.getWindow().getWindow();
         mouse.cfxsd$invokeOnPress(window, useButton, GLFW.GLFW_PRESS, 0);

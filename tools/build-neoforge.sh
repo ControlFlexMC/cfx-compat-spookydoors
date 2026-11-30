@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Build the Forge (MC 1.20.1) artifact for cfx-compat-spookydoors.
-# Mirrors cfx-compat-cobblemon/tools/build-forge.sh, adjusted for this repository's
-# :forge: subproject and its own jar name.
+# Build the NeoForge (MC 1.21.1) artifact for cfx-compat-spookydoors.
+# Mirrors the sibling bridges' tools/build-neoforge.sh, adjusted for this repository's
+# :neoforge: subproject and its own jar name.
 #
 # Usage:
-#   ./tools/build-forge.sh
-#   ./tools/build-forge.sh --release
-#   ./tools/build-forge.sh --clean
+#   ./tools/build-neoforge.sh
+#   ./tools/build-neoforge.sh --release
+#   ./tools/build-neoforge.sh --clean
 #
 # Environment:
-#   MC_1_20_1_FORGE_PATH  instance dir; unset -> skip instance deploy (WARNING)
+#   MC_1_21_1_NEOFORGE_PATH  instance dir; unset -> skip instance deploy (WARNING)
 #   RELEASE_DEPLOY_PATH   extra copy dest on --release; unset -> WARNING
 #
 # This branch's Gradle build has no release switch, so debug and release builds share
@@ -38,19 +38,19 @@ mc_ver=$(grep -E '^minecraft_version=' gradle.properties | cut -d= -f2)
 label="${mod_version}"
 
 if $RELEASE; then build_type="Release"; else build_type="Debug"; fi
-echo "==> ${build_type} Forge build: version ${label}"
+echo "==> ${build_type} NeoForge build: version ${label}"
 
 if $CLEAN; then
     echo "==> Cleaning first..."
     ./gradlew clean
 fi
 
-gradle_cmd=(./gradlew :forge:build)
+gradle_cmd=(./gradlew :neoforge:build)
 if [[ ${#EXTRA_ARGS[@]} -gt 0 ]]; then gradle_cmd+=("${EXTRA_ARGS[@]}"); fi
 echo "==> Running: ${gradle_cmd[*]}"
 "${gradle_cmd[@]}"
 
-NEW_JAR="${PROJECT_DIR}/forge/build/libs/cfx-compat-spookydoors-${label}-mc${mc_ver}-forge.jar"
+NEW_JAR="${PROJECT_DIR}/neoforge/build/libs/cfx-compat-spookydoors-${label}-mc${mc_ver}-neoforge.jar"
 if [[ ! -f "${NEW_JAR}" ]]; then
     echo "JAR not found: ${NEW_JAR}"
     exit 1
@@ -59,10 +59,10 @@ fi
 echo ""
 echo "Build complete: $(basename "${NEW_JAR}")"
 
-MC_INSTANCE="${MC_1_20_1_FORGE_PATH:-}"
+MC_INSTANCE="${MC_1_21_1_NEOFORGE_PATH:-}"
 
 if [[ -z "${MC_INSTANCE}" ]]; then
-    echo "MC_1_20_1_FORGE_PATH is not set; skipping instance deploy"
+    echo "MC_1_21_1_NEOFORGE_PATH is not set; skipping instance deploy"
     echo "   artifact: ${NEW_JAR}"
 else
     MODS_DIR="${MC_INSTANCE}/mods"
@@ -80,8 +80,8 @@ else
     fi
 
     if [[ -d "${MODS_DIR}" ]]; then
-        rm -f "${MODS_DIR}"/cfx-compat-spookydoors-*-mc*-forge.jar
-        echo "  removed old cfx-compat-spookydoors Forge jars"
+        rm -f "${MODS_DIR}"/cfx-compat-spookydoors-*-mc*-neoforge.jar
+        echo "  removed old cfx-compat-spookydoors NeoForge jars"
     else
         echo "  mods dir missing, will create"
     fi

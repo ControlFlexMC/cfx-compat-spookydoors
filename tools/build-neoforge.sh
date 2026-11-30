@@ -9,7 +9,7 @@
 #   ./tools/build-neoforge.sh --clean
 #
 # Environment:
-#   MC_1_21_1_NEOFORGE_PATH  instance dir; unset -> skip instance deploy (WARNING)
+#   MC_${mc_env}_NEOFORGE_PATH  instance dir; unset -> skip instance deploy (WARNING)
 #   RELEASE_DEPLOY_PATH   extra copy dest on --release; unset -> WARNING
 #
 # This branch's Gradle build has no release switch, so debug and release builds share
@@ -35,6 +35,8 @@ done
 
 mod_version=$(grep -E '^mod_version=' gradle.properties | cut -d= -f2)
 mc_ver=$(grep -E '^minecraft_version=' gradle.properties | cut -d= -f2)
+# Instance env var follows the MC version: 26.1.2 -> MC_26_1_2_<LOADER>_PATH
+mc_env="${mc_ver//./_}"
 label="${mod_version}"
 
 if $RELEASE; then build_type="Release"; else build_type="Debug"; fi
@@ -59,10 +61,10 @@ fi
 echo ""
 echo "Build complete: $(basename "${NEW_JAR}")"
 
-MC_INSTANCE="${MC_1_21_1_NEOFORGE_PATH:-}"
+MC_INSTANCE="$(eval echo \"\${MC_${mc_env}_NEOFORGE_PATH:-}\" )"
 
 if [[ -z "${MC_INSTANCE}" ]]; then
-    echo "MC_1_21_1_NEOFORGE_PATH is not set; skipping instance deploy"
+    echo "MC_${mc_env}_NEOFORGE_PATH is not set; skipping instance deploy"
     echo "   artifact: ${NEW_JAR}"
 else
     MODS_DIR="${MC_INSTANCE}/mods"

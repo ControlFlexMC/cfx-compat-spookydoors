@@ -1,5 +1,8 @@
 plugins {
-    id 'fabric-loom'
+    // No Loom on 26.x: the game ships unobfuscated (its version JSON has no client_mappings and
+    // Fabric publishes neither yarn nor intermediary for the line), so there is nothing to remap
+    // and Loom only gets in the way — it refuses to configure a project without mappings.
+    id 'java'
 }
 
 base {
@@ -11,20 +14,6 @@ group = maven_group
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
-}
-
-loom {
-    mixin {
-        // Same refmap name as the Forge side, so common/'s single mixin config works unchanged.
-        defaultRefmapName = 'cfx_compat_spookydoors.refmap.json'
-    }
-
-    runs {
-        client {
-            client()
-            runDir 'run-fabric'
-        }
-    }
 }
 
 // Same shared tree as :neoforge — see that build script for why common/ is not a subproject.
@@ -43,41 +32,122 @@ sourceSets {
 repositories {
     mavenLocal()
     mavenCentral()
-    maven { url 'https://jitpack.io' }
-    // SpongePowered repo: resolves the SpongeMixin annotation processor on Fabric.
     maven {
-        name = 'SpongePowered'
-        url = 'https://repo.spongepowered.org/repository/maven-public/'
+        name = 'FabricMC'
+        url = 'https://maven.fabricmc.net/'
+    }
+    // com.mojang:* (brigadier, datafixerupper, authlib, ...) live here, not on Central.
+    maven {
+        name = 'Mojang'
+        url = 'https://libraries.minecraft.net/'
+    }
+    maven { url = 'https://jitpack.io' }
+}
+
+// ---------------------------------------------------------------------------
+// Minecraft, straight from Mojang. 26.x is unobfuscated, so the client jar *is* the compile
+// classpath — no mappings, no remap step, and the jar we ship is what the loader runs.
+// ---------------------------------------------------------------------------
+def mcJar = layout.buildDirectory.file("minecraft/minecraft-${minecraft_version}-client.jar")
+
+def downloadMinecraft = tasks.register('downloadMinecraft') {
+    description = 'Downloads the official Minecraft client jar for the compile classpath.'
+    outputs.file(mcJar)
+    doLast {
+        def slurper = new groovy.json.JsonSlurper()
+        def manifest = slurper.parse(new URL('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json'))
+        def entry = manifest.versions.find { it.id == minecraft_version }
+        if (entry == null) {
+            throw new GradleException("Minecraft ${minecraft_version} is not in the version manifest")
+        }
+        def client = slurper.parse(new URL(entry.url.toString())).downloads.client
+        def target = mcJar.get().asFile
+        target.parentFile.mkdirs()
+        new URL(client.url.toString()).withInputStream { input ->
+            target.withOutputStream { out -> out << input }
+        }
     }
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${minecraft_version}"
-    mappings loom.officialMojangMappings()
+    compileOnly files(mcJar)
 
-    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    // Everything the loader provides at runtime; none of it is bundled.
+    compileOnly "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    compileOnly "net.fabricmc.fabric-api:fabric-lifecycle-events-v1:${fabric_lifecycle_version}"
+    compileOnly "net.fabricmc:sponge-mixin:${sponge_mixin_version}"
+    // Third-party libraries Minecraft itself ships (its own library list, natives excluded).
+    // Loom would have put these on the classpath; without it they have to be named.
+    compileOnly 'at.yawk.lz4:lz4-java:1.10.1'
+    compileOnly 'ca.weblite:java-objc-bridge:1.1'
+    compileOnly 'com.azure:azure-json:1.4.0'
+    compileOnly 'com.github.oshi:oshi-core:6.9.0'
+    compileOnly 'com.google.code.gson:gson:2.13.2'
+    compileOnly 'com.google.guava:failureaccess:1.0.3'
+    compileOnly 'com.google.guava:guava:33.5.0-jre'
+    compileOnly 'com.ibm.icu:icu4j:77.1'
+    compileOnly 'com.microsoft.azure:msal4j:1.23.1'
+    compileOnly 'com.mojang:authlib:7.0.63'
+    compileOnly 'com.mojang:blocklist:1.0.10'
+    compileOnly 'com.mojang:brigadier:1.3.10'
+    compileOnly 'com.mojang:datafixerupper:9.0.19'
+    compileOnly 'com.mojang:jtracy:1.0.37'
+    compileOnly 'com.mojang:logging:1.6.11'
+    compileOnly 'com.mojang:patchy:2.2.10'
+    compileOnly 'com.mojang:text2speech:1.18.11'
+    compileOnly 'commons-codec:commons-codec:1.19.0'
+    compileOnly 'commons-io:commons-io:2.20.0'
+    compileOnly 'io.netty:netty-buffer:4.2.7.Final'
+    compileOnly 'io.netty:netty-codec-base:4.2.7.Final'
+    compileOnly 'io.netty:netty-codec-compression:4.2.7.Final'
+    compileOnly 'io.netty:netty-codec-http:4.2.7.Final'
+    compileOnly 'io.netty:netty-common:4.2.7.Final'
+    compileOnly 'io.netty:netty-handler:4.2.7.Final'
+    compileOnly 'io.netty:netty-resolver:4.2.7.Final'
+    compileOnly 'io.netty:netty-transport-classes-epoll:4.2.7.Final'
+    compileOnly 'io.netty:netty-transport-classes-kqueue:4.2.7.Final'
+    compileOnly 'io.netty:netty-transport-native-unix-common:4.2.7.Final'
+    compileOnly 'io.netty:netty-transport:4.2.7.Final'
+    compileOnly 'it.unimi.dsi:fastutil:8.5.18'
+    compileOnly 'net.java.dev.jna:jna-platform:5.17.0'
+    compileOnly 'net.java.dev.jna:jna:5.17.0'
+    compileOnly 'net.sf.jopt-simple:jopt-simple:5.0.4'
+    compileOnly 'org.apache.commons:commons-compress:1.28.0'
+    compileOnly 'org.apache.commons:commons-lang3:3.19.0'
+    compileOnly 'org.apache.logging.log4j:log4j-api:2.25.2'
+    compileOnly 'org.apache.logging.log4j:log4j-core:2.25.2'
+    compileOnly 'org.apache.logging.log4j:log4j-slf4j2-impl:2.25.2'
+    compileOnly 'org.jcraft:jorbis:0.0.17'
+    compileOnly 'org.joml:joml:1.10.8'
+    compileOnly 'org.jspecify:jspecify:1.0.0'
+    compileOnly 'org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3'
+    compileOnly 'org.lwjgl:lwjgl-glfw:3.4.1'
+    compileOnly 'org.lwjgl:lwjgl-jemalloc:3.4.1'
+    compileOnly 'org.lwjgl:lwjgl-openal:3.4.1'
+    compileOnly 'org.lwjgl:lwjgl-opengl:3.4.1'
+    compileOnly 'org.lwjgl:lwjgl-stb:3.4.1'
+    compileOnly 'org.lwjgl:lwjgl-tinyfd:3.4.1'
+    compileOnly 'org.lwjgl:lwjgl:3.4.1'
+    compileOnly 'org.slf4j:slf4j-api:2.0.17'
 
     // ControlFlex API (plain Java, loader-agnostic), resolved from JitPack.
     compileOnly "com.github.ControlFlexMC:control-flex-api:${controlflex_api_version}"
     compileOnly 'org.jetbrains:annotations:24.0.1'
 
-    annotationProcessor "org.spongepowered:mixin:${mixin_processor_version}:processor"
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
-    // Same shared tests as :forge — the API types are needed at test runtime.
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
     testImplementation "com.github.ControlFlexMC:control-flex-api:${controlflex_api_version}"
-    // The bundled compat config is asserted against the action enum, so the profile
-    // has to be parsed with the same JSON library core uses.
     testImplementation 'com.google.code.gson:gson:2.10.1'
+    testCompileOnly files(mcJar)
 }
 
 tasks.withType(JavaCompile).configureEach {
+    dependsOn downloadMinecraft
     options.encoding = 'UTF-8'
 }
 
 // DoorSide works on vanilla types (Direction, DoorHingeSide), so the tests need the Minecraft
-// artifact on both their compile and their runtime classpath — the mod itself gets it from
-// Loom's main compile classpath.
+// jar on both their compile and their runtime classpath.
 tasks.named('compileTestJava', JavaCompile).configure {
     classpath += sourceSets.main.compileClasspath
 }
@@ -85,21 +155,22 @@ tasks.named('compileTestJava', JavaCompile).configure {
 tasks.named('test', Test).configure {
     useJUnitPlatform()
     classpath += sourceSets.main.compileClasspath
+    dependsOn downloadMinecraft
 }
 
 processResources {
     def expandProps = [
-        'mod_id'                  : mod_id,
-        'mod_name'                : mod_name,
-        'mod_version'             : mod_version,
-        'mod_authors'             : mod_authors,
-        'mod_license'             : mod_license,
-        'mod_description'         : mod_description,
-        'minecraft_version'       : minecraft_version,
-        'fabric_loader_version'   : fabric_loader_version,
-        'java_version'            : java_version,
-        'controlflex_mod_id'      : controlflex_mod_id,
-        'target_mod_id'           : target_mod_id,
+        'mod_id'                   : mod_id,
+        'mod_name'                 : mod_name,
+        'mod_version'              : mod_version,
+        'mod_authors'              : mod_authors,
+        'mod_license'              : mod_license,
+        'mod_description'          : mod_description,
+        'minecraft_version'        : minecraft_version,
+        'fabric_loader_version'    : fabric_loader_version,
+        'java_version'             : java_version,
+        'controlflex_mod_id'       : controlflex_mod_id,
+        'target_mod_id'            : target_mod_id,
         'controlflex_version_range': controlflex_version_range,
         'target_mod_version_range' : target_mod_version_range,
     ]

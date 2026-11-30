@@ -112,6 +112,45 @@ case "$( uname )" in                #(
   NONSTOP* )        nonstop=true ;;
 esac
 
+# ----------------------------------------------------------------------
+# Auto-detect JDK 25 for ControlFlex (MC 26.x).
+# Override: set ORG_GRADLE_JAVA_HOME before invoking gradlew, or comment
+# out this block to fall back to the system JAVA_HOME.
+# ----------------------------------------------------------------------
+if [ -z "$ORG_GRADLE_JAVA_HOME" ]; then
+    JDK_FOUND=""
+    if "$darwin"; then
+        for d in /Library/Java/JavaVirtualMachines/jdk-25*/Contents/Home \
+                 /Library/Java/JavaVirtualMachines/microsoft-25*/Contents/Home \
+                 /Library/Java/JavaVirtualMachines/temurin-25*/Contents/Home \
+                 /Library/Java/JavaVirtualMachines/jdk-21*/Contents/Home \
+                 /Library/Java/JavaVirtualMachines/microsoft-21*/Contents/Home \
+                 /Library/Java/JavaVirtualMachines/temurin-21*/Contents/Home; do
+            if [ -x "$d/bin/java" ]; then
+                JDK_FOUND="$d"
+                break
+            fi
+        done
+    else
+        for d in /usr/local/lib/jvm/jdk-25* \
+                 /usr/lib/jvm/java-25* \
+                 /usr/lib/jvm/jdk-25* \
+                 /usr/lib/jvm/temurin-25* \
+                 /usr/local/lib/jvm/jdk-21* \
+                 /usr/lib/jvm/java-21* \
+                 /usr/lib/jvm/jdk-21* \
+                 /usr/lib/jvm/temurin-21*; do
+            if [ -x "$d/bin/java" ]; then
+                JDK_FOUND="$d"
+                break
+            fi
+        done
+    fi
+    if [ -n "$JDK_FOUND" ]; then
+        JAVA_HOME="$JDK_FOUND"
+    fi
+fi
+
 CLASSPATH=$APP_HOME/gradle/wrapper/gradle-wrapper.jar
 
 

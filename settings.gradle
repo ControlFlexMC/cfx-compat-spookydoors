@@ -17,8 +17,6 @@ pluginManagement {
 
     plugins {
         id 'net.neoforged.moddev' version '2.0.141'
-        // 1.21.1 Fabric artifacts are built with Loom 1.7.x; older Loom refuses to configure.
-        id 'fabric-loom' version '1.7-SNAPSHOT'
     }
 }
 
@@ -26,7 +24,8 @@ plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
 }
 
-// 1.21.1 has no Forge: Fabric and NeoForge are the two loaders on this branch.
+// 26.1.2: Fabric and NeoForge are the two loaders on this branch. The Fabric side does not use
+// Loom — see fabric/build.gradle for why.
 include 'fabric', 'neoforge'
 
 rootProject.name = 'cfx-compat-spookydoors'

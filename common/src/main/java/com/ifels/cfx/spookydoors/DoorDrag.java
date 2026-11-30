@@ -10,6 +10,7 @@ import com.ifels.controlflex.api.IControllerState;
 import com.ifels.controlflex.api.IInputProvider;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -131,10 +132,10 @@ public final class DoorDrag {
         virtualX = mc.mouseHandler.xpos();
         virtualY = mc.mouseHandler.ypos();
 
-        long window = mc.getWindow().getWindow();
-        mouse.cfxsd$invokeOnPress(window, useButton, GLFW.GLFW_PRESS, 0);
+        long window = mc.getWindow().handle();
+        mouse.cfxsd$invokeOnButton(window, new MouseButtonInfo(useButton, 0), GLFW.GLFW_PRESS);
         if (mc.options.keyUse.isDown()) {
-            mouse.cfxsd$invokeOnPress(window, useButton, GLFW.GLFW_RELEASE, 0);
+            mouse.cfxsd$invokeOnButton(window, new MouseButtonInfo(useButton, 0), GLFW.GLFW_RELEASE);
             cooldown = DECLINED_GRAB_COOLDOWN_TICKS;
             return;
         }
@@ -194,7 +195,7 @@ public final class DoorDrag {
         // alone: that one already makes push close the door when you stand behind it.
         virtualX += displacement * dragSign;
         MouseHandlerAccessor mouse = (MouseHandlerAccessor) mc.mouseHandler;
-        mouse.cfxsd$invokeOnMove(mc.getWindow().getWindow(), virtualX, virtualY);
+        mouse.cfxsd$invokeOnMove(mc.getWindow().handle(), virtualX, virtualY);
     }
 
     private static void release(Minecraft mc) {
@@ -207,8 +208,8 @@ public final class DoorDrag {
             return;
         }
         MouseHandlerAccessor mouse = (MouseHandlerAccessor) mc.mouseHandler;
-        mouse.cfxsd$invokeOnPress(mc.getWindow().getWindow(), useButton,
-                GLFW.GLFW_RELEASE, 0);
+        mouse.cfxsd$invokeOnButton(mc.getWindow().handle(),
+                new MouseButtonInfo(useButton, 0), GLFW.GLFW_RELEASE);
     }
 
     /**

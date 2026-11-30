@@ -3,7 +3,7 @@ package com.ifels.cfx.spookydoors;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -35,13 +35,13 @@ public final class DoorTargeting {
     private static final Logger LOGGER = LoggerFactory.getLogger(SpookyAction.MOD_ID);
 
     private static final TagKey<Block> DOORS =
-            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("spookydoors", "doors"));
+            TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("spookydoors", "doors"));
     private static final TagKey<Block> EXCLUDED_DOORS =
-            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("spookydoors", "excluded_doors"));
+            TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("spookydoors", "excluded_doors"));
     private static final TagKey<Item> HAUNTS_DOORS =
-            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("spookydoors", "haunts_doors"));
+            TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("spookydoors", "haunts_doors"));
     private static final TagKey<Item> EXORCISES_DOORS =
-            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("spookydoors", "exorcises_doors"));
+            TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("spookydoors", "exorcises_doors"));
 
     private static Method providerGet;
     private static Method providerAt;

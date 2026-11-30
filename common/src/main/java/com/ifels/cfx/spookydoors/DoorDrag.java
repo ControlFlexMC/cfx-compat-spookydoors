@@ -193,9 +193,12 @@ public final class DoorDrag {
         // Our cursor has no physical left/right, so the hinge flip Spooky Doors would apply to a
         // real mouse is applied here instead. Its other flip (player side) is deliberately left
         // alone: that one already makes push close the door when you stand behind it.
-        virtualX += displacement * dragSign;
+        double step = displacement * dragSign;
+        virtualX += step;
         MouseHandlerAccessor mouse = (MouseHandlerAccessor) mc.mouseHandler;
-        mouse.cfxsd$invokeOnMove(mc.getWindow().handle(), virtualX, virtualY);
+        // 26.3's onMove takes the relative delta as well; Spooky Doors ignores it (it diffs the
+        // absolute position itself), but passing what we actually moved keeps it consistent.
+        mouse.cfxsd$invokeOnMove(mc.getWindow().handle(), virtualX, virtualY, step, 0.0);
     }
 
     private static void release(Minecraft mc) {

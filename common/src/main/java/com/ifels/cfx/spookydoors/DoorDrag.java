@@ -100,7 +100,7 @@ public final class DoorDrag {
             } else {
                 step(mc);
             }
-        } else if (held && cooldown == 0 && mc.screen == null) {
+        } else if (held && cooldown == 0 && mc.gui.screen() == null) {
             grab(mc);
         }
         if (cooldown > 0) {

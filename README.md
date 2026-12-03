@@ -89,7 +89,7 @@ gives it trigger travel automatically.
 | | |
 |---|---|
 | Minecraft | 1.21.1 |
-| Loader | NeoForge 21.1+ / Fabric Loader 0.19.5+ (Fabric API) |
+| Loader | NeoForge 26.3.0.76+ / Fabric Loader 0.17.0+ (Fabric API) |
 | ControlFlex | 0.9.1+ with API 0.9.2.4 and the fix that latches a registered action by the mode that fired (`4058359b5`+) — below that the bridge starts but registers nothing, or HOLD only lasts a tick |
 | Spooky Doors | 1.20+ — **optional**, the actions simply never target a door without it |
 
@@ -112,8 +112,8 @@ code in both jars.
 ./gradlew :fabric:build    # jar in fabric/build/libs/
 ./gradlew test             # shared DragRate tests, run on both loaders
 
-tools/build-neoforge.sh    # build + deploy NeoForge jar to $MC_1_21_1_NEOFORGE_PATH
-tools/build-fabric.sh      # build + deploy Fabric jar to $MC_1_20_1_FABRIC_PATH
+tools/build-neoforge.sh    # build + deploy NeoForge jar to $MC_<mc>_NEOFORGE_PATH (26.1.2 -> MC_26_1_2_…)
+tools/build-fabric.sh      # build + deploy Fabric jar to $MC_<mc>_FABRIC_PATH
 ```
 
 `--release` adds a copy to `$RELEASE_DEPLOY_PATH`; `--clean` runs `clean` first.

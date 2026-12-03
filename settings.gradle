@@ -16,7 +16,9 @@ pluginManagement {
     }
 
     plugins {
-        id 'net.neoforged.moddev' version '2.0.141'
+        // 2.0.147 is the first moddev that patches HolderSet$1 for 26.3; without it the
+        // recompiled vanilla sources do not compile (neoforged/NeoForge#3490).
+        id 'net.neoforged.moddev' version '2.0.147'
     }
 }
 

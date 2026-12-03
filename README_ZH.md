@@ -76,7 +76,7 @@ ControlFlex 的绑定界面里配。
 | | |
 |---|---|
 | Minecraft | 1.21.1 |
-| 加载器 | NeoForge 21.1+ / Fabric Loader 0.19.5+（需 Fabric API） |
+| 加载器 | NeoForge 26.3.0.76+ / Fabric Loader 0.17.0+（需 Fabric API） |
 | ControlFlex | 0.9.1+，且需 API 0.9.2.4 + 按实际 mode 锁存注册动作的修复（`4058359b5`+）——更早的构建要么不注册动作，要么 HOLD 只生效一个 tick |
 | Spooky Doors | 1.20+——**可选**，没有它动作只是永远瞄不到门 |
 
@@ -98,8 +98,8 @@ tools/      各加载器的构建与部署脚本
 ./gradlew :fabric:build    # 产物在 fabric/build/libs/
 ./gradlew test             # 共享的 DragRate 测试，两个加载器各跑一遍
 
-tools/build-neoforge.sh    # 构建并把 NeoForge 包部署到 $MC_1_21_1_NEOFORGE_PATH
-tools/build-fabric.sh      # 构建并把 Fabric 包部署到 $MC_1_20_1_FABRIC_PATH
+tools/build-neoforge.sh    # 构建并把 NeoForge 包部署到 $MC_<mc>_NEOFORGE_PATH（26.1.2 → MC_26_1_2_…）
+tools/build-fabric.sh      # 构建并把 Fabric 包部署到 $MC_<mc>_FABRIC_PATH
 ```
 
 `--release` 会额外复制一份到 `$RELEASE_DEPLOY_PATH`；`--clean` 先执行 `clean`。

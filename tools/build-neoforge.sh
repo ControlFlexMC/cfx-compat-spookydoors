@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the NeoForge (MC 1.21.1) artifact for cfx-compat-spookydoors.
+# Build the Neoforge artifact for this branch's Minecraft version.
 # Mirrors the sibling bridges' tools/build-neoforge.sh, adjusted for this repository's
 # :neoforge: subproject and its own jar name.
 #
@@ -9,7 +9,8 @@
 #   ./tools/build-neoforge.sh --clean
 #
 # Environment:
-#   MC_1_21_1_NEOFORGE_PATH  instance dir; unset -> skip instance deploy (WARNING)
+#   MC_<mc>_NEOFORGE_PATH  instance dir (26.3 -> MC_26_3_NEOFORGE_PATH);
+#                           unset -> skip instance deploy (WARNING)
 #   RELEASE_DEPLOY_PATH   extra copy dest on --release; unset -> WARNING
 #
 # This branch's Gradle build has no release switch, so debug and release builds share
@@ -35,6 +36,8 @@ done
 
 mod_version=$(grep -E '^mod_version=' gradle.properties | cut -d= -f2)
 mc_ver=$(grep -E '^minecraft_version=' gradle.properties | cut -d= -f2)
+# Instance env var follows the MC version: 26.3 -> MC_26_3_<LOADER>_PATH
+mc_env="${mc_ver//./_}"
 label="${mod_version}"
 
 if $RELEASE; then build_type="Release"; else build_type="Debug"; fi
@@ -59,10 +62,12 @@ fi
 echo ""
 echo "Build complete: $(basename "${NEW_JAR}")"
 
-MC_INSTANCE="${MC_1_21_1_NEOFORGE_PATH:-}"
+INSTANCE_VAR="MC_${mc_env}_NEOFORGE_PATH"
+# bash 3.2 (macOS default) has no namerefs, so use indirect expansion.
+MC_INSTANCE="$(eval echo \"\${MC_${mc_env}_NEOFORGE_PATH:-}\" )"
 
 if [[ -z "${MC_INSTANCE}" ]]; then
-    echo "MC_1_21_1_NEOFORGE_PATH is not set; skipping instance deploy"
+    echo "${INSTANCE_VAR} is not set; skipping instance deploy"
     echo "   artifact: ${NEW_JAR}"
 else
     MODS_DIR="${MC_INSTANCE}/mods"

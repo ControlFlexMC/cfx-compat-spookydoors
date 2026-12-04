@@ -31,11 +31,10 @@ versionRange="[0.9.1,)"
 ordering="AFTER"
 side="CLIENT"
 
-# Optional on purpose: without Spooky Doors the four actions simply never target anything,
-# so a modpack that drops the door mod does not fail to start.
+# Required: every action targets a Spooky Doors door, so the bridge needs the door mod.
 [[dependencies.${mod_id}]]
 modId="${target_mod_id}"
-mandatory=false
+mandatory=true
 versionRange="${target_mod_version_range}"
 ordering="AFTER"
 side="CLIENT"

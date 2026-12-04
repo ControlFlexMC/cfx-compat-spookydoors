@@ -11,10 +11,21 @@
       "mod_name": "Control Flex x Spooky Doors"
     }
   ],
-  "config_version": "1.0.0",
+  "config_version": "1.0.1",
   "mod_versions": [
     {
       "version": "",
+      "inGameKeys": {
+        "grab": {
+          "defaultMode": "HOLD"
+        },
+        "push": {
+          "defaultMode": "HOLD"
+        },
+        "pull": {
+          "defaultMode": "HOLD"
+        }
+      },
       "cfxActions": [
         "cfx_compat_spookydoors:grab",
         "cfx_compat_spookydoors:push",

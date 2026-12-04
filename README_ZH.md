@@ -78,7 +78,7 @@ ControlFlex 的绑定界面里配。
 | Minecraft | 1.20.1 |
 | 加载器 | Forge 47+ / Fabric Loader 0.15.11+（需 Fabric API） |
 | ControlFlex | 0.9.1+，且需 API 0.9.2.4 + 按实际 mode 锁存注册动作的修复（`4058359b5`+）——更早的构建要么不注册动作，要么 HOLD 只生效一个 tick |
-| Spooky Doors | 1.20+——**可选**，没有它动作只是永远瞄不到门 |
+| Spooky Doors | 1.20+——**必装** |
 
 ## 工程结构
 

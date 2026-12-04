@@ -37,13 +37,13 @@ Every Minecraft version is a separate JAR — pick the row that matches your gam
 
 | Minecraft | Loaders | [ControlFlex](https://www.curseforge.com/minecraft/mc-mods/controlflex) | Spooky Doors |
 |:---------:|:-------:|:------:|:------------:|
-| 1.20.1 | Forge · Fabric | ≥ 0.9.1 | optional, 1.20+ line |
-| 1.21.1 | Fabric · NeoForge | ≥ 0.9.1 | optional, 1.21+ line |
-| 26.1.2 | Fabric · NeoForge | ≥ 0.9.1 | optional, 26.1 line |
-| 26.2 | Fabric · NeoForge | ≥ 0.9.1 | optional, 26.2 line |
-| 26.3 | Fabric · NeoForge | ≥ 0.9.1 | optional, 26.3 line |
+| 1.20.1 | Forge · Fabric | ≥ 0.9.1 | ≥ 1.20 |
+| 1.21.1 | Fabric · NeoForge | ≥ 0.9.1 | ≥ 1.21 |
+| 26.1.2 | Fabric · NeoForge | ≥ 0.9.1 | ≥ 26.1 |
+| 26.2 | Fabric · NeoForge | ≥ 0.9.1 | ≥ 26.2 |
+| 26.3 | Fabric · NeoForge | ≥ 0.9.1 | ≥ 26.3 |
 
-ControlFlex **is** required: without it the three actions are never registered. Spooky Doors is declared optional, so the mod will load without it — but no door can ever be targeted, making the bridge inert.
+ControlFlex **is** required: without it the three actions are never registered. Spooky Doors is required: the bridge loads only when the door mod is present, because every action targets one of its doors.
 
 ControlFlex must be at API **0.9.2.4+** and built at core `4058359b5` or later, which latches a registered action by the mode that actually fired. Older cores derive that mode from the registration instead, so an action you bind as HOLD reports active for a single tick and the drag ends immediately.
 

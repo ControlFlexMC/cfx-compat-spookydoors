@@ -91,7 +91,7 @@ gives it trigger travel automatically.
 | Minecraft | 1.21.1 |
 | Loader | NeoForge 26.3.0.76+ / Fabric Loader 0.17.0+ (Fabric API) |
 | ControlFlex | 0.9.1+ with API 0.9.2.4 and the fix that latches a registered action by the mode that fired (`4058359b5`+) — below that the bridge starts but registers nothing, or HOLD only lasts a tick |
-| Spooky Doors | 1.20+ — **optional**, the actions simply never target a door without it |
+| Spooky Doors | 1.20+ — **required** |
 
 ## Project layout
 

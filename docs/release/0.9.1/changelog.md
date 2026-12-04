@@ -19,4 +19,4 @@ Drive Spooky Doors with a controller — grab a door and push or pull it with a 
 *   Use must be bound to a mouse button; no screen may be open when grabbing.
 *   Bind on a shift layer with a free left stick — see DESCRIPTION.md for a suggested setup.
 *   Requires ControlFlex 0.9.1+ (API 0.9.2.4+, core `4058359b5`+); on 26.3, NeoForge 26.3.0.76+.
-*   Spooky Doors is optional, but the bridge is inert without it. Client-side only.
+*   Requires Spooky Doors for the matching game line. Client-side only.

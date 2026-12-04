@@ -37,7 +37,7 @@ side = "CLIENT"
 
 [[dependencies.${mod_id}]]
 modId = "${target_mod_id}"
-mandatory = false
+mandatory = true
 versionRange = "${target_mod_version_range_neoforge}"
 ordering = "AFTER"
 side = "CLIENT"

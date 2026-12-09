@@ -16,9 +16,9 @@ pluginManagement {
     }
 
     plugins {
-        // 2.0.147 is the first moddev that patches HolderSet$1 for 26.3; without it the
-        // recompiled vanilla sources do not compile (neoforged/NeoForge#3490).
-        id 'net.neoforged.moddev' version '2.0.147'
+        // 2.0.150 is what ControlFlex 26.4 builds against, so the 26.4 moddev artifacts are
+        // already known to work on this machine. 2.0.147 was the 26.3 floor.
+        id 'net.neoforged.moddev' version '2.0.150'
     }
 }
 

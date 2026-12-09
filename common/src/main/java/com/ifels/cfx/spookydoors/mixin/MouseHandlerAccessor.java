@@ -3,6 +3,7 @@ package com.ifels.cfx.spookydoors.mixin;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.input.MouseButtonInfo;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
 /**
@@ -20,8 +21,9 @@ import org.spongepowered.asm.mixin.gen.Invoker;
  * <p>{@code onMove} takes <b>absolute</b> cursor coordinates, not a delta — the callee subtracts
  * the previous position itself. The bridge therefore keeps its own virtual cursor and feeds it
  * forward, seeded from the real cursor at grab time so the first move does not produce a jump.
- * On 1.21 those coordinates come from the public {@code xpos()}/{@code ypos()} methods, so only
- * the two invokers need a mixin here.</p>
+ * The seed used to come from the public {@code xpos()}/{@code ypos()} methods; 26.4 made the
+ * fields private and exposed only scaled getters, so the raw positions are read through the two
+ * accessors below.</p>
  */
 @Mixin(MouseHandler.class)
 public interface MouseHandlerAccessor {
@@ -31,4 +33,10 @@ public interface MouseHandlerAccessor {
 
     @Invoker("onMove")
     void cfxsd$invokeOnMove(long window, double x, double y, double dx, double dy);
+
+    @Accessor("xpos")
+    double cfxsd$xpos();
+
+    @Accessor("ypos")
+    double cfxsd$ypos();
 }
